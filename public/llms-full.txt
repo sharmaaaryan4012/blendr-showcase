@@ -1,0 +1,22 @@
+# Blendr
+
+> Blendr plays your playlist like a DJ. It's a free web app: drop in songs, and it mixes them into one continuous set with real DJ moves between them.
+
+Site: https://blendr.saaryan.com
+Made by Aaryan Sharma (https://saaryan.com)
+
+## What you can do
+
+1. Drop audio files (MP3, WAV, FLAC, M4A) anywhere on the page. Each song is prepared in about a minute: Blendr finds the beat, the key and where the hook comes in.
+2. Put the songs in order, or press Auto-order to arrange them so keys and tempos flow and the energy builds.
+3. Optionally give any song a minimum play time.
+4. Choose how songs meet: DJ performance (default), Weave, or Transition.
+5. Press Mix playlist. A progress bar shows each step. The finished set plays in the browser with a chapter seek bar and markers at every drop, can be downloaded as a WAV, and has a share link.
+
+## The moves
+
+Hook tease, call and response, build and drop, long blend, double drop, acapella ride, backspin, tape stop and stutter cut. Blendr picks the move from the two songs, varies it through the set, matches beats and keys, and keeps changes short when the next song wants to hit fast. Every set is mastered to an even, streaming-level loudness.
+
+## Privacy
+
+No accounts, no tracking cookies, no third-party analytics. Uploaded audio is used only to make your mixes.
