@@ -64,7 +64,7 @@ Real captures of the running app.
 - **Styling**: Tailwind CSS v4 with a near-black (`#0E0E0E`) and green (`#1ED760`) palette, Figtree, hand-drawn line icons
 - **Interaction**: Window-level drag-and-drop uploads, background-job polling with live stages, a custom chapter seek bar with drop markers and keyboard seeking
 - **SEO & Metadata**: Per-page titles, descriptions and canonical URLs, Open Graph and Twitter cards generated at build time (`opengraph-image.tsx`), Schema.org `WebApplication` and `FAQPage` JSON-LD, `sitemap.ts`, `robots.ts`, web manifest, and [`llms.txt`](public/llms.txt)
-- **Deployment**: Vercel with security headers in [`vercel.json`](vercel.json); API requests are proxied to the audio service via `NEXT_PUBLIC_BACKEND_URL`
+- **Deployment**: Vercel with security headers in [`vercel.json`](vercel.json); the browser calls the audio service directly at `NEXT_PUBLIC_API_BASE` (locally, Next.js proxies `/api` to `NEXT_PUBLIC_BACKEND_URL`)
 
 ---
 
@@ -125,6 +125,7 @@ blendr-showcase/
 │   │   ├── SharedSet.tsx           # Loads and plays a shared set
 │   │   └── SiteChrome.tsx          # Header, footer, page shell
 │   └── lib/
+│       ├── api.ts                  # Audio service base URL
 │       ├── jobs.ts                 # Background-job polling
 │       └── site.ts                 # Site URL
 ├── public/

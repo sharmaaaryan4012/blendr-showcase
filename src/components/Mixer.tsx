@@ -1,5 +1,6 @@
 "use client";
 
+import { api } from "@/lib/api";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import SetPlayer, { fmt, TimelineEntry } from "@/components/SetPlayer";
 import { waitForJob } from "@/lib/jobs";
@@ -104,7 +105,7 @@ export default function Mixer() {
 
   const loadLibrary = useCallback(async () => {
     try {
-      const res = await fetch("/api/tracks", { cache: "no-store" });
+      const res = await fetch(api("/api/tracks"), { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       const list: LibTrack[] = Object.values(data.tracks as Record<string, LibTrack>)
@@ -165,7 +166,7 @@ export default function Mixer() {
     try {
       const form = new FormData();
       form.append("file", file);
-      const res = await fetch("/api/upload", { method: "POST", body: form });
+      const res = await fetch(api("/api/upload"), { method: "POST", body: form });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.detail || `Upload failed (${res.status})`);
       setUpload(key, { title: data.title, stage: "queued", progress: 0.02 });
@@ -225,7 +226,7 @@ export default function Mixer() {
     setOrdering(true);
     setError(null);
     try {
-      const res = await fetch("/api/ai/order", {
+      const res = await fetch(api("/api/ai/order"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ track_ids: rows.map((r) => r.id) }),
@@ -253,7 +254,7 @@ export default function Mixer() {
     setMixStage({ stage: "starting", progress: 0 });
     setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
     try {
-      const res = await fetch("/api/ai/mix", {
+      const res = await fetch(api("/api/ai/mix"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

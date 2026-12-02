@@ -1,5 +1,6 @@
 "use client";
 
+import { api } from "@/lib/api";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
 export interface TimelineEntry {
@@ -161,7 +162,7 @@ export default function SetPlayer({ url, duration, timeline, songCount, mixId }:
 
   return (
     <section aria-labelledby="set-title" className="flex flex-col gap-4 rounded-md bg-panel p-4 sm:p-5">
-      <audio ref={audio} src={url} preload="metadata" />
+      <audio ref={audio} src={api(url)} preload="metadata" />
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="button"
@@ -183,7 +184,7 @@ export default function SetPlayer({ url, duration, timeline, songCount, mixId }:
               {copied ? "Link copied" : "Copy share link"}
             </button>
           )}
-          <a href={url} download className="flex min-h-11 items-center text-sm font-semibold text-green hover:text-green-hover">
+          <a href={api(url)} download className="flex min-h-11 items-center text-sm font-semibold text-green hover:text-green-hover">
             Download WAV
           </a>
         </div>

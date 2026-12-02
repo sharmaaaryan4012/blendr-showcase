@@ -1,5 +1,6 @@
 "use client";
 
+import { api } from "@/lib/api";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import SetPlayer, { TimelineEntry } from "@/components/SetPlayer";
@@ -17,7 +18,7 @@ export default function SharedSet({ id }: { id: string }) {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch(`/api/ai/mix/${encodeURIComponent(id)}`, { cache: "no-store" })
+    fetch(api(`/api/ai/mix/${encodeURIComponent(id)}`), { cache: "no-store" })
       .then(async (r) => {
         const d = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(d.detail || "That set doesn't exist.");
