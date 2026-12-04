@@ -93,6 +93,6 @@ graph TD
 
 ---
 
-## Author
+## Authors
 
-Built by [Aaryan Sharma](https://www.saaryan.com) ([GitHub](https://github.com/sharmaaaryan4012) · [LinkedIn](https://www.linkedin.com/in/sharmaaaryan)). Public code contributions are not currently accepted.
+Built by [Aaryan Sharma](https://www.saaryan.com) ([GitHub](https://github.com/sharmaaaryan4012) · [LinkedIn](https://www.linkedin.com/in/sharmaaaryan)) and Aryaman Sharma ([GitHub](https://github.com/aryamansh30) · [LinkedIn](https://www.linkedin.com/in/aryamansharma30/)). Public code contributions are not currently accepted.
